@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson Sousa — Desenvolvedor Full Stack & Designer</title>
+    <meta name="description" content="Portfólio de Anderson Sousa: desenvolvedor full stack especializado em React, Node.js, Python, Flutter e UI/UX design.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0d0d0d);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(192, 192, 192, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(169, 169, 169, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(128, 128, 128, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, rgba(128, 128, 128, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(128, 128, 128, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #c0c0c0, #808080, #a9a9a9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #39ff14, #7cff6d); /* neon verde */
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #39ff14; /* texto também fica neon ao passar mouse */
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(192, 192, 192, 0.15), transparent);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.2; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-image {
+            flex: 0 0 300px;
+            width: 300px;
+            height: 300px;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeInRight 1s ease-out;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #d3d3d3, #a9a9a9, #c0c0c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 0 0 30px rgba(192, 192, 192, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #505050, #808080);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            border: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+            background: linear-gradient(45deg, #2aff00, #39ff14);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #c0c0c0, #808080, #a9a9a9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(128, 128, 128, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(192, 192, 192, 0.5), transparent);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(57, 255, 20, 0.3);
+            border-color: rgba(57, 255, 20, 0.6);
+        }
+
+        .project-card h3 {
+            color: #c0c0c0;
+            margin-bottom: 1rem;
+        }
+
+        .project-card img {
+            margin: 1rem 0;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: linear-gradient(45deg, rgba(80, 80, 80, 0.3), rgba(128, 128, 128, 0.2));
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(192, 192, 192, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, rgba(40, 255, 0, 0.3), rgba(57, 255, 20, 0.4));
+            box-shadow: 0 5px 15px rgba(57, 255, 20, 0.2);
+        }
+
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #39ff14;
+            transform: translateY(-3px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 20, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 40px rgba(57, 255, 20, 0.3);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 10;
+        }
+
+        .close:hover {
+            color: #39ff14;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #c0c0c0, #808080, #a9a9a9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-info {
+            margin-top: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-info p {
+            margin-bottom: 0.75rem;
+            color: #b0b0b0;
+        }
+
+        .modal-info strong {
+            color: #e0e0e0;
+        }
+
+        /* Carrossel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-inner {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .carousel-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .carousel-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 5;
+            transition: background 0.3s;
+            border-radius: 50%;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(57, 255, 20, 0.4);
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: #39ff14;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-image {
+                flex: 0 0 250px;
+                width: 250px;
+                height: 250px;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .carousel {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Portfólio</div>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Olá, sou Anderson Sousa</h1>
+                <p>Desenvolvedor Full Stack & Designer</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">Ver Meus Projetos</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1y3A91_TF-VZMrfiBhcpa3eyJy2mFY3eR" class="btn" target="_blank" rel="noopener">Baixar Currículo</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtIlzyGf4MpAXBNTggpoX-fi1UsEVPVzNFlMr3-ma6dthIzWoSEOp0YBinzC0RGkvtZTR1-75ff0mNBWEx6Et7S6RdfFwYqgxbQ_gkYCTrknDZLaR6CQeUruQ0R5b7J7MxLdFLm5nfWEpf5jYi-SIJtQpWJtNem1Cj6TvO8aZSSXTlZJdS6rTT6pf8Qno/w641-h641/2337089.png" alt="Anderson Sousa" id="profileImage">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Exibe imagem de perfil se src for válido
+        const profileImg = document.getElementById('profileImage');
+        if (profileImg.src && !profileImg.src.includes(window.location.origin + '/')) {
+            profileImg.style.display = 'block';
+        }
+
+        const observer = new MutationObserver(() => {
+            if (profileImg.src && !profileImg.src.includes(window.location.origin + '/')) {
+                profileImg.style.display = 'block';
+            }
+        });
+        observer.observe(profileImg, { attributes: true, attributeFilter: ['src'] });
+    </script>
+
+    <section id="projects">
+        <h2>Projetos em Destaque</h2>
+        <div class="projects-grid">
+            <!-- Projeto 1 com modal -->
+            <div class="project-card" onclick="openProjectModal(
+                'Sistema de Comandas Digital',
+                [
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqTbx2eib1-WwLR9cY3iUCMD0uckUWyG6VjVKV5gbVc3ZjtWUrddlSVYt_rUrSAqm7FIroMyzwuitnuQWXK-Wty9La9ym-j-bAC7bNhQ5Y4Iu7obJwX-w0UJ2CvrHy6N-BG98TVfD6qDMBjTvXCGshOsXgUwwC7FhlNv10nrivWnYjxNdf3Y3HItX7TzY/w591-h319/Captura%20de%20tela%202026-01-15%20001941.png',
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi43oFnxgVp-cqkOZyzas-AY9KZuEFVM3PgjX83h4t_5PwxBX_HAWhCkDFiuMYDlXwjJbIWi5pSWTS8H0XXJwg1PpCJFeRs666R-w43ANVF7AZ9nnNIB16IMPlfWUzRpAk2jzp4VHlRwbAgdWg5m5HRLvK3GslggmLAMhmM4FAqv90yDKvOcwVY2auxb_c/w617-h312/tela%20admin.png',
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigROvjVVFb7n3MJYDw1knTL44sY0prgivgGKmFj7h_ZpS8YHnlUdRKemHER2w-F7Vsz56ou7SPsyr63baUhYK3q61iCSJgy3pGn1EpyIyTrFImO6Jf2md9p_7W9SEPYW_hyphenhyphen9HiJFMvHchJHMzIywBQNtcEgg_TN12u_dCvJqgHqMb7MQyPHC8dj2RQ5I8/w630-h319/cozinha.png'
+                ],
+                'Sistema completo de gestão de comandas para restaurantes, com suporte a múltiplos perfis de usuário (administrador, garçom, cozinha e caixa), comunicação em tempo real via WebSocket e interface responsiva em Flutter.',
+                'Node.js, Express, SQLite, Flutter, WebSocket, JWT, bcrypt',
+                'Concluído'
+            )">
+                <h3>Sistema de Comandas Digital</h3>
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiA8YJfs2JHCZf8XLZSCIxWgd000FYASroUHIqGnpRMimL3jbCr_OHKJ6LVOOzFK1SoG5TL0fJQfcKAuhpZuBWxuaYjmrnt3Iaeclm6eHd3jZJVqgrtyXU51WHtHgGKNiWFH4XXL1Mqzcn5wQAAPKqgxdDvXTU1kGeBT-EI04ALkbEOfjlFLQeEvAoZj5g/w603-h305/Login.png" alt="Sistema de Comandas Digital" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin: 1rem 0;">
+                <p>Sistema de gerenciamento de comandas para restaurantes e bares.</p>
+            </div>
+
+            <!-- Projetos 2 e 3 mantidos como antes -->
+            <div class="project-card" onclick="openProjectModal(
+                'Chatbot com IA e RAG',
+                ['https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjvyBJVXAvMBRcmgHW5txjDdJMNfcTQZ9h2-9vHzD-aIN7jtycKyof_1jH4xnUgqLmijB2jhnfkodcbhnk0FsY0f68klvn_TYADoeRN1iLC0eBtSdwys3f973rbdBX7zMjBeY8HJNjFfBxiHIO_xEV2iowL3L2UkgzFrFizGCbAXk3Hrl27jIm2kEanstw/w579-h313/chatbot.png'],
+                'Assistente virtual integrado ao WhatsApp que combina IA generativa e recuperação aumentada (RAG) para fornecer respostas contextualizadas com base em documentos da empresa. Atua como atendente e vendedor da RoyalPixel, incentivando orçamentos e notificando a equipe em tempo real.',
+                'Node.js, WhatsApp Web.js, Google Gemini 1.5 Flash, Hugging Face, Supabase, RAG',
+                'Concluído'
+            )">
+                <h3>Chatbot com IA e RAG</h3>
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjvyBJVXAvMBRcmgHW5txjDdJMNfcTQZ9h2-9vHzD-aIN7jtycKyof_1jH4xnUgqLmijB2jhnfkodcbhnk0FsY0f68klvn_TYADoeRN1iLC0eBtSdwys3f973rbdBX7zMjBeY8HJNjFfBxiHIO_xEV2iowL3L2UkgzFrFizGCbAXk3Hrl27jIm2kEanstw/w579-h313/chatbot.png" alt="Chatbot com IA e RAG" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin: 1rem 0;">
+                <p>Assistente virtual inteligente para WhatsApp com RAG e IA generativa.</p>
+            </div>
+            <div class="project-card" onclick="openProjectModal(
+                'Aplicação de Ensino de Inglês com IA',
+                [
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsN6IdNYf2Kg1bx6OVl9AEnMb8j3ChciwNSvpK3DYvv-cFKKnvS5drx0QNZO-_WAuUYEFWXJSpbIKSa4Dn3q2-xP80jGqI8amBszLq95mB5NlCZXM_i6_9ribg93Z1UNwzq06O8Cda2PPUfcvqA6iJ1zaNR-NKI5AdMlnhG489r_gNQ-PVk2EXTE9B_2w/w559-h300/appbarea.png',
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMb7dfr6b-Sww2Vs0_AHCvwoSwDhUIfD7XeTr_98VChQ4Y-0VxV0csW2occQzxfvmt9C1OeMmWf3NskPlih97kNQLGOFr5xvWdi29G3NKSjY_XQt7aBNumdm7xajvg961JXX0e9WnTJ4K4UhmepjOSWm4YA5WDa_jkMyXLbOcf1JekU2INNkgxnWTmYE8/w579-h293/appIA.png',
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0BFGIq_RJN8n0hBNmyeAIdDF8P69DymIlfKw9EEGHH2na_MvWip8BhJTnf4WkfjA-rZkzaDrgdJL7JQGXaCh-12A52E5h9OAjWwnpDMNErQYTtWDZrKHhu2aoIK-sIsGptOUcPHXJ_SbIJ8OEQVpUI6xnwDlMgO4HYpdk2vXg7qjlZpZ5o7d04ynDk38/w333-h508/applogin.png',
+                    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-dMsRrLn6hWm7mlc1Vuiy6O7mnDeEDFBhP71wKsgy3ocrnm-6y38Tmc2yr_2W55ipbNm2nPbR55PoCHQgG_d6Mw04WR3_eZB8fHisvoye-zYWp-mSUiJJnj9S8HIZaG_aYY3zCHj_TVWw8YTr7a6mJmsDNJgqnWGVSuNHKEE_0Qlb_9OTj-xRF1qEUKI/w590-h299/tela%20streaming.png'
+                ],
+                'Sistema avançado de ensino de inglês com IA, integrando RAG (recuperação aumentada), síntese de fala (TTS) e reconhecimento de fala (STT). Arquitetura full-stack complexa com backend em Python (FastAPI) e frontend multiplataforma em Flutter (Web, Android, iOS). Requer sincronização precisa entre serviços de autenticação, processamento de linguagem natural, banco vetorial (ChromaDB) e streaming de áudio em tempo real.',
+                'Python, FastAPI, Flutter, RAG, Groq, ChromaDB, WebSockets, TTS/STT, JWT',
+                'Em desenvolvimento'
+            )">
+                <h3>Plataforma de Ensino de Inglês com IA</h3>
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsN6IdNYf2Kg1bx6OVl9AEnMb8j3ChciwNSvpK3DYvv-cFKKnvS5drx0QNZO-_WAuUYEFWXJSpbIKSa4Dn3q2-xP80jGqI8amBszLq95mB5NlCZXM_i6_9ribg93Z1UNwzq06O8Cda2PPUfcvqA6iJ1zaNR-NKI5AdMlnhG489r_gNQ-PVk2EXTE9B_2w/w559-h300/appbarea.png" alt="Plataforma de Ensino com IA" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin: 1rem 0;">
+                <p>Sistema avançado de ensino de inglês com IA generativa, RAG e suporte a voz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Minhas Habilidades</h2>
+        <div class="skills">
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Flutter</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">NestJS</span>
+            <span class="skill-tag">Express</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">HTML5 & CSS3</span>
+            <span class="skill-tag">RESTful APIs</span>
+            <span class="skill-tag">Firebase</span>
+            <span class="skill-tag">Amazon AWS</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Cloudflare</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">UI/UX Design</span>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Entre em Contato</h2>
+        <p>Vamos trabalhar juntos!</p>
+        <div class="social-links">
+            <a href="https://github.com/Blavken13" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/anderson-de-sousa-3668513a5" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:anderson.sousa1@outlook.com.br">Email</a>
+            <a href="https://wa.me/5591982314989" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p style="margin-top: 2rem; color: #666;">© 2026 Todos os direitos reservados</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Título do Projeto</h2>
+            <div class="carousel">
+                <div class="carousel-inner" id="carouselInner">
+                    <!-- As imagens serão inseridas via JS -->
+                </div>
+                <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+                <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+                <div class="carousel-dots" id="carouselDots">
+                    <!-- Pontos serão gerados via JS -->
+                </div>
+            </div>
+            <div class="modal-info">
+                <p id="modalDescription">Descrição genérica do projeto.</p>
+                <p><strong>Tecnologias:</strong> <span id="modalTechs">JavaScript, React</span></p>
+                <p><strong>Status:</strong> <span id="modalStatus">Em andamento</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openProjectModal(title, images, description, techs, status) {
+            const modal = document.getElementById('projectModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const carouselInner = document.getElementById('carouselInner');
+            const carouselDots = document.getElementById('carouselDots');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalTechs = document.getElementById('modalTechs');
+            const modalStatus = document.getElementById('modalStatus');
+
+            // Limpa carrossel anterior
+            carouselInner.innerHTML = '';
+            carouselDots.innerHTML = '';
+
+            // Define título e descrição
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalTechs.textContent = techs;
+            modalStatus.textContent = status;
+
+            // Cria slides
+            images.forEach((imgSrc, index) => {
+                const item = document.createElement('div');
+                item.className = 'carousel-item';
+                item.innerHTML = `<img src="${imgSrc}" alt="Imagem ${index + 1}">`;
+                carouselInner.appendChild(item);
+
+                // Cria ponto
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot';
+                dot.addEventListener('click', () => goToSlide(index));
+                carouselDots.appendChild(dot);
+            });
+
+            // Inicializa carrossel
+            currentSlide = 0;
+            updateCarousel();
+
+            modal.style.display = 'flex';
+        }
+
+        let currentSlide = 0;
+
+        function changeSlide(direction) {
+            const totalSlides = document.querySelectorAll('.carousel-item').length;
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const carouselInner = document.getElementById('carouselInner');
+            const dots = document.querySelectorAll('.carousel-dot');
+
+            // Move carrossel
+            carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Atualiza pontos
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('projectModal').style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('projectModal');
+            if (e.target === modal) modal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
